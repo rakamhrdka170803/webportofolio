@@ -31,6 +31,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Active nav link highlight on scroll
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    if (navLinks.length && 'IntersectionObserver' in window) {
+        const sectionMap = new Map();
+        navLinks.forEach((link) => {
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) sectionMap.set(target, link);
+        });
+
+        const navObs = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach((l) => l.classList.remove('is-active'));
+                        const activeLink = sectionMap.get(entry.target);
+                        if (activeLink) activeLink.classList.add('is-active');
+                    }
+                });
+            },
+            { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+        );
+        sectionMap.forEach((_, section) => navObs.observe(section));
+    }
+
     /* ----------------------------------------------------------------------
        2. TORN PAPER SHEET PAGE TRANSITION (MAIN <-> DETAIL PAGES)
        ---------------------------------------------------------------------- */
