@@ -62,17 +62,56 @@ document.addEventListener('DOMContentLoaded', () => {
                 ease: 'back.out(1.9)'
             }, '-=0.25');
 
-            // Subtle continuous zine idle animation on the face illustration
-            gsap.to('.hero-face-img', {
-                rotation: 5,
-                y: -4,
-                scale: 1.04,
-                duration: 1.6,
-                repeat: -1,
-                yoyo: true,
-                ease: 'sine.inOut',
-                delay: 1.1
-            });
+            // Wind-blown hair animation (only hair layer sways and flutters in breeze)
+            const hairLayer = document.querySelector('.hero-face-hair');
+            if (hairLayer) {
+                const windTl = gsap.timeline({
+                    repeat: -1,
+                    delay: 1.0,
+                    defaults: { ease: 'sine.inOut' }
+                });
+                windTl
+                    .to(hairLayer, {
+                        rotation: 3.2,
+                        skewX: -5,
+                        x: 2.5,
+                        y: -1.5,
+                        scaleY: 1.025,
+                        duration: 0.85
+                    })
+                    .to(hairLayer, {
+                        rotation: 1.2,
+                        skewX: -1.8,
+                        x: 0.8,
+                        y: -0.5,
+                        scaleY: 1.01,
+                        duration: 0.55
+                    })
+                    .to(hairLayer, {
+                        rotation: 4.0,
+                        skewX: -6.2,
+                        x: 3.2,
+                        y: -2.0,
+                        scaleY: 1.03,
+                        duration: 0.65
+                    })
+                    .to(hairLayer, {
+                        rotation: -1.6,
+                        skewX: 2.5,
+                        x: -1.2,
+                        y: 0.6,
+                        scaleY: 0.995,
+                        duration: 1.05
+                    })
+                    .to(hairLayer, {
+                        rotation: 0,
+                        skewX: 0,
+                        x: 0,
+                        y: 0,
+                        scaleY: 1,
+                        duration: 0.9
+                    });
+            }
         }
 
         arrowPaths.forEach((path) => {
