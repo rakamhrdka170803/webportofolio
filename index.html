@@ -1,17 +1,36 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arbian Rijal Athillah - Portfolio</title>
+    <title>Arbian Rijal Athillah — Social Media Specialist &amp; Content Creator</title>
+    <meta name="description" content="Personal portfolio of Arbian Rijal Athillah, a Social Media Specialist and Content Creator based in Bandung, Indonesia.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <header class="header">
-        <nav class="navbar">
-            <ul class="nav-links">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Primary Navigation">
+            <a href="#top" class="nav-logo">ARBIAN</a>
+            <button
+                type="button"
+                class="nav-toggle"
+                aria-expanded="false"
+                aria-controls="nav-menu"
+                aria-label="Toggle navigation menu"
+            >
+                <span class="nav-toggle-text">Menu</span>
+                <span class="nav-toggle-icon" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+            <ul id="nav-menu" class="nav-links">
                 <li><a href="#about">Tentang Saya</a></li>
                 <li><a href="#experience">Portofolio</a></li>
                 <li><a href="#contact">Kontak</a></li>
@@ -19,447 +38,675 @@
         </nav>
     </header>
 
-    <main>
-        <section class="hero" id="about">
-            <div class="hero-content">
-                <p class="greeting">Let's You Know About Me</p>
-                <h1>Hello, I'm <span class="highlight">Arbian Rijal Athillah</span></h1>
-                <p class="subtitle">Social Media Specialist & Content Creator</p>
-                
-                <div class="info-badges">
-                    <span class="badge"><i class="fas fa-map-marker-alt"></i> Bandung, Indonesia</span>
+    <main id="main-content">
+        <!-- 1. HERO -->
+        <section id="top" class="hero section">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <p class="hero-label">Let's You Know About Me</p>
+                    <h1 class="hero-title">Hello, I'm <span class="hero-name">Arbian Rijal Athillah</span></h1>
+                    <p class="hero-subtitle">Social Media Specialist &amp; Content Creator</p>
+                    <div class="hero-meta">
+                        <span class="location-tag">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                                <path d="M12 21s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"></path>
+                                <circle cx="12" cy="9" r="2.5"></circle>
+                            </svg>
+                            Bandung, Indonesia
+                        </span>
+                    </div>
                 </div>
-                
-                <div class="description">
-                    <p>I've been hands-on in digital marketing, from building brand strategies, creating and executing TikTok & Instagram content, copywriting, and community management, to thinking through both online and offline business strategies as a whole. To me, good marketing starts from deeply understanding the business, not just making it look good on social media.</p>
-                    <p>I'm also a content creator who genuinely enjoys the process, whether it's videos, photos, or storytelling. And lately, I've developed a serious interest in AI, from generating visuals and editing with AI tools, to vibe coding my own apps. I find that AI can massively speed up the way we work and create.</p>
-                    <p>I value clear communication, real collaboration, and work that actually moves the needle.</p>
+
+                <div class="hero-media reveal">
+                    <figure class="hero-photo-frame">
+                        <img
+                            src="assets/profile.jpeg"
+                            alt="Portrait of Arbian Rijal Athillah"
+                            class="hero-photo"
+                            loading="lazy"
+                            width="960"
+                            height="1280"
+                        >
+                    </figure>
                 </div>
-                
-                <!-- Buttons removed -->
-            </div>
-            
-            <div class="hero-image">
-                <div class="image-wrapper">
-                    <img src="assets/WhatsApp%20Image%202026-06-11%20at%2016.05.13.jpeg" alt="Arbian Rijal Athillah">
-                </div>
-                <!-- Dekorasi latar belakang -->
-                <div class="blob-shape blob-1"></div>
-                <div class="blob-shape blob-2"></div>
             </div>
         </section>
 
-        <!-- Tools Section -->
-        <section class="tools-section" id="tools">
-            <div class="section-container">
-                <h2>Tools I Used in Daily Work</h2>
+        <!-- MARQUEE STRIP -->
+        <div class="marquee-strip" role="region" aria-label="Core specialties">
+            <div class="marquee-track">
+                <span class="marquee-text">SOCIAL MEDIA / CONTENT CREATOR / COPYWRITING / TIKTOK / INSTAGRAM / AI CONTENT / VIBE CODING /&nbsp;</span>
+                <span class="marquee-text" aria-hidden="true">SOCIAL MEDIA / CONTENT CREATOR / COPYWRITING / TIKTOK / INSTAGRAM / AI CONTENT / VIBE CODING /&nbsp;</span>
+            </div>
+        </div>
+
+        <!-- 2. ABOUT -->
+        <section id="about" class="about section">
+            <div class="container">
+                <h2 class="section-heading reveal">About <span class="heading-highlight">Me</span></h2>
+
+                <div class="about-layout">
+                    <div class="about-card card reveal">
+                        <p>I've been hands-on in digital marketing, from building brand strategies, creating and executing TikTok &amp; Instagram content, copywriting, and community management, to thinking through both online and offline business strategies as a whole. To me, good marketing starts from deeply understanding the business, not just making it look good on social media.</p>
+                        <p>I'm also a content creator who genuinely enjoys the process, whether it's videos, photos, or storytelling. And lately, I've developed a serious interest in AI, from generating visuals and editing with AI tools, to vibe coding my own apps. I find that AI can massively speed up the way we work and create.</p>
+                        <p>I value clear communication, real collaboration, and work that actually moves the needle.</p>
+                    </div>
+
+                    <blockquote class="pull-quote reveal">
+                        <span class="pull-quote-mark" aria-hidden="true">&ldquo;</span>
+                        <p>good marketing starts from deeply understanding the business, not just making it look good on social media</p>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TOOLS I USED IN DAILY WORK -->
+        <section id="tools" class="tools section">
+            <div class="container">
+                <h2 class="section-heading reveal">Tools I <span class="heading-highlight">Used</span> in Daily Work</h2>
+
                 <div class="tools-grid">
-                    <div class="tool-card">
-                        <h3><i class="fab fa-google"></i> Google tools</h3>
-                        <p>Google search, Google Meet, Google Drive, Spreadsheet, Email, Google Docs.</p>
-                    </div>
-                    <div class="tool-card">
-                        <h3><i class="fas fa-lightbulb"></i> Inspiration post</h3>
-                        <p>Pinterest, Instagram feed, TikTok search.</p>
-                    </div>
-                    <div class="tool-card">
-                        <h3><i class="fas fa-hashtag"></i> Social Media</h3>
-                        <p>Instagram, TikTok.</p>
-                    </div>
-                    <div class="tool-card">
-                        <h3><i class="fas fa-tasks"></i> Management tools</h3>
-                        <p>Notion, Google meet, Zoom, Whatsapp, Email.</p>
-                    </div>
-                    <div class="tool-card">
-                        <h3><i class="fas fa-paint-brush"></i> Design tools</h3>
-                        <p>Canva, Figma, Capcut.</p>
-                    </div>
-                    <div class="tool-card">
-                        <h3><i class="fas fa-robot"></i> AI tools</h3>
-                        <p>Chat GPT, Gemini, Claude, Flow, AIStudio, ElevenLabs, Cursor.</p>
-                    </div>
-                    <div class="tool-card">
-                        <h3><i class="fas fa-shopping-bag"></i> Online shop</h3>
-                        <p>Shopee, TiktokShop.</p>
-                    </div>
+                    <article class="tool-group card bg-white reveal">
+                        <h3 class="tool-group-title">Google tools</h3>
+                        <ul class="sticker-list">
+                            <li class="sticker bg-yellow rot-n2">Google search</li>
+                            <li class="sticker bg-mint rot-1">Google Meet</li>
+                            <li class="sticker bg-sky rot-n1">Google Drive</li>
+                            <li class="sticker bg-pink rot-2">Spreadsheet</li>
+                            <li class="sticker bg-white rot-n1">Email</li>
+                            <li class="sticker bg-yellow rot-1">Google Docs</li>
+                        </ul>
+                    </article>
+
+                    <article class="tool-group card bg-pink reveal">
+                        <h3 class="tool-group-title">Inspiration post</h3>
+                        <ul class="sticker-list">
+                            <li class="sticker bg-white rot-2">Pinterest</li>
+                            <li class="sticker bg-yellow rot-n2">Instagram feed</li>
+                            <li class="sticker bg-mint rot-1">TikTok search</li>
+                        </ul>
+                    </article>
+
+                    <article class="tool-group card bg-mint reveal">
+                        <h3 class="tool-group-title">Social Media</h3>
+                        <ul class="sticker-list">
+                            <li class="sticker bg-yellow rot-n1">Instagram</li>
+                            <li class="sticker bg-white rot-2">TikTok</li>
+                        </ul>
+                    </article>
+
+                    <article class="tool-group card bg-sky reveal">
+                        <h3 class="tool-group-title">Management tools</h3>
+                        <ul class="sticker-list">
+                            <li class="sticker bg-white rot-1">Notion</li>
+                            <li class="sticker bg-yellow rot-n2">Google meet</li>
+                            <li class="sticker bg-pink rot-2">Zoom</li>
+                            <li class="sticker bg-mint rot-n1">Whatsapp</li>
+                            <li class="sticker bg-white rot-1">Email</li>
+                        </ul>
+                    </article>
+
+                    <article class="tool-group card bg-white reveal">
+                        <h3 class="tool-group-title">Design tools</h3>
+                        <ul class="sticker-list">
+                            <li class="sticker bg-pink rot-n2">Canva</li>
+                            <li class="sticker bg-sky rot-2">Figma</li>
+                            <li class="sticker bg-mint rot-n1">Capcut</li>
+                        </ul>
+                    </article>
+
+                    <article class="tool-group card bg-mint reveal">
+                        <h3 class="tool-group-title">AI tools</h3>
+                        <ul class="sticker-list">
+                            <li class="sticker bg-white rot-1">Chat GPT</li>
+                            <li class="sticker bg-sky rot-n2">Gemini</li>
+                            <li class="sticker bg-yellow rot-2">Claude</li>
+                            <li class="sticker bg-pink rot-n1">Flow</li>
+                            <li class="sticker bg-white rot-1">AIStudio</li>
+                            <li class="sticker bg-yellow rot-n2">ElevenLabs</li>
+                            <li class="sticker bg-sky rot-2">Cursor</li>
+                        </ul>
+                    </article>
+
+                    <article class="tool-group card bg-pink tool-group-wide reveal">
+                        <h3 class="tool-group-title">Online shop</h3>
+                        <ul class="sticker-list">
+                            <li class="sticker bg-yellow rot-n2">Shopee</li>
+                            <li class="sticker bg-white rot-2">TiktokShop</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </section>
-        <!-- Experience Section -->
-        <section class="experience-section" id="experience">
-            <div class="section-container">
-                <h2>Experience</h2>
+
+        <!-- 4. EXPERIENCE -->
+        <section id="experience" class="experience section">
+            <div class="container">
+                <h2 class="section-heading reveal"><span class="heading-highlight">Experience</span></h2>
+
                 <div class="experience-grid">
-                    <!-- Card 1 -->
-                    <div class="experience-card" onclick="openModal('modal1')">
-                        <img src="assets/1%20(1).webp" alt="Digital Marketing Specialist" class="card-thumbnail">
-                        <h3>Digital Marketing Specialist</h3>
-                    </div>
-                    
-                    <!-- Card 2 -->
-                    <div class="experience-card" onclick="openModal('modal2')">
-                        <img src="assets/2.webp" alt="Marketing Lead" class="card-thumbnail">
-                        <h3>Marketing Lead</h3>
-                    </div>
+                    <article class="media-card card bg-white reveal">
+                        <button type="button" class="media-card-trigger" data-modal-target="modal-exp-1">
+                            <div class="media-card-thumb">
+                                <img
+                                    src="assets/exp1.webp"
+                                    alt="Digital Marketing Specialist at Kopi Ladju cover image"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="media-card-body">
+                                <h3 class="media-card-title">Digital Marketing Specialist</h3>
+                                <span class="card-cta" aria-hidden="true">Open Details &rarr;</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="media-card card bg-mint reveal">
+                        <button type="button" class="media-card-trigger" data-modal-target="modal-exp-2">
+                            <div class="media-card-thumb">
+                                <img
+                                    src="assets/exp2.webp"
+                                    alt="Marketing Lead cover image"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="media-card-body">
+                                <h3 class="media-card-title">Marketing Lead</h3>
+                                <span class="card-cta" aria-hidden="true">Open Details &rarr;</span>
+                            </div>
+                        </button>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Project Section -->
-        <section class="experience-section" id="project">
-            <div class="section-container">
-                <h2>Project</h2>
-                <div class="experience-grid">
-                    <!-- Project 1 -->
-                    <div class="experience-card" onclick="openModal('modal_proj1')">
-                        <img src="assets/image.webp" alt="Social Media Management - Kopi Ladju" class="card-thumbnail">
-                        <h3>Social Media Management - Kopi Ladju</h3>
-                    </div>
-                    <!-- Project 2 -->
-                    <div class="experience-card" onclick="openModal('modal_proj2')">
-                        <img src="assets/image%20(1).webp" alt="Social Media Management - Berkemah" class="card-thumbnail">
-                        <h3>Social Media Management - Berkemah</h3>
-                    </div>
-                    <!-- Project 3 -->
-                    <div class="experience-card" onclick="openModal('modal_proj3')">
-                        <img src="assets/image%20(2).webp" alt="AI Content Creation" class="card-thumbnail">
-                        <h3>AI Content Creation</h3>
-                    </div>
-                    <!-- Project 4 -->
-                    <div class="experience-card" onclick="openModal('modal_proj4')">
-                        <img src="assets/image%20(3).webp" alt="Content Creator Collaboration" class="card-thumbnail">
-                        <h3>Content Creator Collaboration</h3>
-                    </div>
-                    <!-- Project 5 -->
-                    <div class="experience-card" onclick="openModal('modal_proj5')">
-                        <img src="assets/image%20(4).webp" alt="Vibe Coding" class="card-thumbnail">
-                        <h3>Vibe Coding - Google Developer Groups</h3>
-                    </div>
+        <!-- 5. PROJECT -->
+        <section id="project" class="projects section">
+            <div class="container">
+                <h2 class="section-heading reveal"><span class="heading-highlight">Project</span></h2>
+
+                <div class="projects-grid">
+                    <article class="media-card card bg-sky project-card reveal">
+                        <button type="button" class="media-card-trigger" data-modal-target="modal-proj-1">
+                            <div class="media-card-thumb">
+                                <img
+                                    src="assets/project1.webp"
+                                    alt="Social Media Management, Kopi Ladju cover image"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="media-card-body">
+                                <h3 class="media-card-title">Social Media Management, Kopi Ladju</h3>
+                                <span class="card-cta" aria-hidden="true">View Project &rarr;</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="media-card card bg-white project-card reveal">
+                        <button type="button" class="media-card-trigger" data-modal-target="modal-proj-2">
+                            <div class="media-card-thumb">
+                                <img
+                                    src="assets/project2.webp"
+                                    alt="Social Media Management, Berkemah cover image"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="media-card-body">
+                                <h3 class="media-card-title">Social Media Management, Berkemah</h3>
+                                <span class="card-cta" aria-hidden="true">View Project &rarr;</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="media-card card bg-pink project-card reveal">
+                        <button type="button" class="media-card-trigger" data-modal-target="modal-proj-3">
+                            <div class="media-card-thumb">
+                                <img
+                                    src="assets/project3.webp"
+                                    alt="AI Content Creation cover image"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="media-card-body">
+                                <h3 class="media-card-title">AI Content Creation</h3>
+                                <span class="card-cta" aria-hidden="true">View Project &rarr;</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="media-card card bg-mint project-card project-card-wide reveal">
+                        <button type="button" class="media-card-trigger" data-modal-target="modal-proj-4">
+                            <div class="media-card-thumb">
+                                <img
+                                    src="assets/project4.webp"
+                                    alt="Content Creator Collaboration cover image"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="media-card-body">
+                                <h3 class="media-card-title">Content Creator Collaboration</h3>
+                                <span class="card-cta" aria-hidden="true">View Project &rarr;</span>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="media-card card bg-white project-card project-card-wide reveal">
+                        <button type="button" class="media-card-trigger" data-modal-target="modal-proj-5">
+                            <div class="media-card-thumb">
+                                <img
+                                    src="assets/project5.webp"
+                                    alt="Vibe Coding, Google Developer Groups cover image"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="media-card-body">
+                                <h3 class="media-card-title">Vibe Coding, Google Developer Groups</h3>
+                                <span class="card-cta" aria-hidden="true">View Project &rarr;</span>
+                            </div>
+                        </button>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- Modals for Experience -->
-        <div id="modal1" class="modal-overlay" onclick="closeModal('modal1')">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <button class="close-btn" onclick="closeModal('modal1')">&times;</button>
-                <div class="modal-header">
-                    <img src="assets/1%20(1).webp" alt="Cover" class="modal-cover-img">
-                    <h3>Digital Marketing Specialist</h3>
-                </div>
-                <div class="exp-header-info">
-                    <h4>Kopi Ladju</h4>
-                    <p><i class="fas fa-map-marker-alt"></i> Bandung, Indonesia</p>
-                    <p><i class="far fa-calendar-alt"></i> August 1, 2025 &rarr; October 31, 2025</p>
-                    <p><i class="fas fa-briefcase"></i> Contract - Hybrid</p>
-                </div>
-                
-                <div class="exp-block">
-                    <h4>Overview</h4>
-                    <p>Built and managed the cafe social media presence from the ground up. Handled content creation, video editing, and copywriting for Instagram & Tiktok. Ran TikTok Ads to boost reach and organized a brand activation running event to drive offline engagement. Monitored analytics regularly to evaluate content performance and adjust strategy.</p>
-                </div>
-                <div class="exp-block">
-                    <h4>Skills</h4>
-                    <ul class="tag-list">
-                        <li>Business Strategy</li>
-                        <li>Content Marketing</li>
-                        <li>Content Strategy</li>
-                        <li>Copywriting</li>
-                        <li>Social Media</li>
-                        <li>Video Editing</li>
-                        <li>Marketing Strategy</li>
-                        <li>Digital Marketing</li>
-                        <li>Social Media Marketing</li>
-                    </ul>
-                </div>
-                <div class="exp-block">
-                    <h4>Tools I Use to This Position</h4>
-                    <ul class="tag-list tools-tag">
-                        <li>Canva</li>
-                        <li>Capcut</li>
-                        <li>ChatGPT</li>
-                        <li>Spreadsheet</li>
-                        <li>Google Drive</li>
-                        <li>Email</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div id="modal2" class="modal-overlay" onclick="closeModal('modal2')">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <button class="close-btn" onclick="closeModal('modal2')">&times;</button>
-                <div class="modal-header">
-                    <img src="assets/2.webp" alt="Cover" class="modal-cover-img">
-                    <h3>Marketing Lead</h3>
-                </div>
-                <div class="exp-block">
-                    <h4>Overview</h4>
-                    <p>Took on the Marketing Lead role at a early stage digital agency. Managed the agency's Instagram and TikTok accounts, overseeing content strategy and scheduling. Led an affiliate team to expand reach and drive traffic. Organized and promoted a paid online class, running Meta Ads to drive registrations.</p>
-                </div>
-                <div class="exp-block">
-                    <h4>Skills</h4>
-                    <ul class="tag-list">
-                        <li>Community Management</li>
-                        <li>Brand Development</li>
-                        <li>Content Strategy</li>
-                        <li>Social Media Marketing</li>
-                        <li>Digital Marketing</li>
-                        <li>Affiliate Marketing</li>
-                        <li>Meta ads</li>
-                        <li>Event Marketing</li>
-                    </ul>
-                </div>
-                <div class="exp-block">
-                    <h4>Tools I Use in This Position</h4>
-                    <ul class="tag-list tools-tag">
-                        <li>Capcut</li>
-                        <li>Notion</li>
-                        <li>Spreadsheet</li>
-                        <li>Meta Ads</li>
-                        <li>Google Meet</li>
-                        <li>Zoom</li>
-                        <li>Google Search</li>
-                        <li>Email</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- Modals for Projects -->
-        <div id="modal_proj1" class="modal-overlay" onclick="closeModal('modal_proj1')">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <button class="close-btn" onclick="closeModal('modal_proj1')">&times;</button>
-                <div class="modal-header">
-                    <img src="assets/image.webp" alt="Cover" class="modal-cover-img">
-                    <h3>Social Media Management - Kopi Ladju</h3>
-                </div>
-                
-                <div class="exp-block">
-                    <h4>Overview</h4>
-                    <p>Kopi Ladju is a cafe based in Bandung, West Java. As a Digital Marketing Specialist, I was responsible for building and managing their entire social media presence from scratch, covering content creation, video editing, copywriting, paid ads, brand activation events and monitored analytics.</p>
-                </div>
-                <div class="exp-block">
-                    <h4>Tools</h4>
-                    <ul class="tag-list tools-tag">
-                        <li>Canva</li>
-                        <li>Capcut</li>
-                        <li>ChatGPT</li>
-                        <li>Spreadsheet</li>
-                        <li>Google Drive</li>
-                    </ul>
-                </div>
-                <div class="exp-block">
-                    <h4>Link of Brand Social Media</h4>
-                    <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <a href="https://www.instagram.com/kopiladju?igsh=MTk2aG9kbnBsMnF6eA==" target="_blank" class="btn btn-secondary" style="padding: 0.5rem 1rem;"><i class="fab fa-instagram"></i> Instagram</a>
-                        <a href="https://www.tiktok.com/@kopiladju?_r=1&_t=ZS-97bzl2gkQxb" target="_blank" class="btn btn-secondary" style="padding: 0.5rem 1rem;"><i class="fab fa-tiktok"></i> TikTok</a>
+        <!-- 6. CONTACT -->
+        <section id="contact" class="contact section">
+            <div class="container">
+                <div class="contact-box card bg-white reveal">
+                    <h2 class="section-heading">Kontak <span class="heading-highlight">Saya</span></h2>
+                    <p class="contact-text">Tertarik untuk berkolaborasi atau memiliki pertanyaan? Jangan ragu untuk menghubungi saya melalui:</p>
+                    <div class="contact-actions">
+                        <a href="mailto:arbianathillah@gmail.com" class="btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16"></rect>
+                                <path d="m22 6-10 7L2 6"></path>
+                            </svg>
+                            <span>arbianathillah@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/arbianrra/" target="_blank" rel="noopener noreferrer" class="btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                            </svg>
+                            <span>Arbian Rijal Athillah</span>
+                        </a>
                     </div>
-                </div>
-                <div class="exp-block">
-                    <h4>Instagram Engagement</h4>
-                    <div class="image-gallery">
-                        <img src="assets/WhatsApp%20Image%202026-06-27%20at%2012.03.05.jpeg.png" alt="Instagram 1">
-                        <img src="assets/WhatsApp%20Image%202026-06-27%20at%2012.03.06%20(1).jpeg.png" alt="Instagram 2">
-                        <img src="assets/WhatsApp%20Image%202026-06-27%20at%2012.03.06%20(2).jpeg.png" alt="Instagram 3">
-                        <img src="assets/WhatsApp%20Image%202026-06-27%20at%2012.03.06.jpeg.png" alt="Instagram 4">
-                    </div>
-                </div>
-                <div class="exp-block">
-                    <h4>Tiktok Engagement</h4>
-                    <div class="image-gallery">
-                        <img src="assets/WhatsApp%20Image%202026-06-27%20at%2012.03.04.jpeg.png" alt="Tiktok 1">
-                        <img src="assets/WhatsApp%20Image%202026-06-27%20at%2012.03.05%20(1).jpeg.png" alt="Tiktok 2">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="modal_proj2" class="modal-overlay" onclick="closeModal('modal_proj2')">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <button class="close-btn" onclick="closeModal('modal_proj2')">&times;</button>
-                <div class="modal-header">
-                    <img src="assets/image%20(1).webp" alt="Cover" class="modal-cover-img">
-                    <h3>Social Media Management - Berkemah</h3>
-                </div>
-                
-                <div class="exp-block">
-                    <h4>Overview</h4>
-                    <p>BERKEMAH is an early-stage digital agency based in Bandung, Indonesia. As Chief Marketing Officer, I managed the agency's Instagram and TikTok accounts, overseeing content strategy, scheduling, and community management to grow their online presence and support business objectives.</p>
-                </div>
-                <div class="exp-block">
-                    <h4>Tools</h4>
-                    <ul class="tag-list tools-tag">
-                        <li>Canva</li>
-                        <li>Capcut</li>
-                        <li>ChatGPT</li>
-                        <li>Spreadsheet</li>
-                        <li>Google Drive</li>
-                        <li>Meta ADS</li>
-                    </ul>
-                </div>
-                <div class="exp-block">
-                    <h4>Instagram Feed</h4>
-                    <div class="image-gallery">
-                        <img src="assets/WhatsApp%20Image%202026-06-27%20at%2018.22.43.jpeg.png" alt="IG Feed 1">
-                        <img src="assets/WhatsApp%20Image%202026-06-27%20at%2018.22.44.jpeg.png" alt="IG Feed 2">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="modal_proj3" class="modal-overlay" onclick="closeModal('modal_proj3')">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <button class="close-btn" onclick="closeModal('modal_proj3')">&times;</button>
-                <div class="modal-header">
-                    <img src="assets/image%20(2).webp" alt="Cover" class="modal-cover-img">
-                    <h3>AI Content Creation</h3>
-                </div>
-                
-                <div class="exp-block">
-                    <h4>Overview</h4>
-                    <p>I've been experimenting with AI tools to create content, generating images through Gemini and producing videos using Flow and Grok. Started from a real need: promoting jersey products and making video openings for vibecoding content. Turns out AI makes the whole process way faster without sacrificing the creative side.</p>
-                </div>
-                <div class="exp-block">
-                    <h4>Tools</h4>
-                    <ul class="tag-list tools-tag">
-                        <li>Gemini</li>
-                        <li>Flow</li>
-                        <li>Grok</li>
-                        <li>ElevenLabs</li>
-                        <li>CapCut</li>
-                    </ul>
-                </div>
-                <div class="exp-block">
-                    <h4>What I Created</h4>
-                    <ul style="color: var(--text-muted); padding-left: 1.5rem; line-height: 1.6;">
-                        <li>AI-generated images & video content for jersey product promotion</li>
-                        <li>AI-generated images & video openings for vibecoding series</li>
-                        <li>AI-generated images for prompt selling</li>
-                    </ul>
-                </div>
-                
-                <div class="exp-block">
-                    <h4>Jersey Product Promotion</h4>
-                    <div class="image-gallery">
-                        <img src="assets/WhatsApp%20Image%202026-06-29%20at%2021.41.52.jpeg" alt="Jersey 1">
-                        <img src="assets/WhatsApp%20Image%202026-06-29%20at%2021.41.51.jpeg.png" alt="Jersey 2">
-                    </div>
-                    <div style="margin-top: 1rem;">
-                        <a href="https://drive.google.com/file/d/146Z2U39sp78XJSvt-53JtwslI_mpx23B/view?usp=sharing" target="_blank" class="btn btn-secondary" style="padding: 0.5rem 1rem;"><i class="fas fa-play"></i> Video Generate ></a>
-                    </div>
-                </div>
-                
-                <div class="exp-block">
-                    <h4>Opening Vibecoding Series</h4>
-                    <div class="image-gallery">
-                        <img src="assets/WhatsApp%20Image%202026-06-29%20at%2021.42.42%20(1).jpeg" alt="Opening Vibecoding">
-                    </div>
-                    <div style="margin-top: 1rem;">
-                        <a href="https://drive.google.com/file/d/11EwbXpegGwwZNWG9O3bWfdXGphHTzZ-3/view?usp=sharing" target="_blank" class="btn btn-secondary" style="padding: 0.5rem 1rem;"><i class="fas fa-play"></i> Video Generate ></a>
-                    </div>
-                </div>
-                
-                <div class="exp-block">
-                    <h4>Prompt Selling</h4>
-                    <div class="image-gallery">
-                        <img src="assets/Gemini_Generated_Image_.png" alt="Prompt 1">
-                        <img src="assets/Gemini_Generated_Image_%20(1).png" alt="Prompt 2">
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="modal_proj4" class="modal-overlay" onclick="closeModal('modal_proj4')">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <button class="close-btn" onclick="closeModal('modal_proj4')">&times;</button>
-                <div class="modal-header">
-                    <img src="assets/image%20(3).webp" alt="Cover" class="modal-cover-img">
-                    <h3>Content Creator Collaboration</h3>
-                </div>
-                
-                <div class="exp-block">
-                    <h4>Overview</h4>
-                    <p>I've had the chance to collaborate with different brands and events as a content creator, making promotional content through social media. From helping a local cafe get more visibility to promoting a live concert event where I hit the target and got complimentary tickets in return. Also actively creating my own TikTok content as a way to keep experimenting and stay sharp.</p>
-                </div>
-                <div class="exp-block">
-                    <h4>Collaboration</h4>
-                    <div style="margin-bottom: 1.5rem;">
-                        <h5 style="color: var(--text-main); margin-bottom: 0.5rem; font-size: 1.05rem;">Kopi Layung</h5>
-                        <p style="color: var(--text-muted);">Created and published promotional content for a local cafe in Bandung to drive awareness and foot traffic.</p>
-                        <a href="https://www.tiktok.com/@_aratt/video/7269281392943549702?_r=1&_t=ZS-97cQXOFactO" target="_blank" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; margin-top: 0.5rem;"><i class="fab fa-tiktok"></i> Watch on TikTok</a>
-                    </div>
-                    <div>
-                        <h5 style="color: var(--text-main); margin-bottom: 0.5rem; font-size: 1.05rem;">Tau Tau Festival</h5>
-                        <p style="color: var(--text-muted);">Produced social media content to boost event awareness, successfully hitting reach targets in exchange for complimentary tickets.</p>
-                        <a href="https://www.tiktok.com/@_aratt/photo/7203627829760675098?_r=1&_t=ZS-97cQYDSCgfo" target="_blank" class="btn btn-secondary" style="padding: 0.4rem 0.8rem; font-size: 0.9rem; margin-top: 0.5rem;"><i class="fab fa-tiktok"></i> Watch on TikTok</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="modal_proj5" class="modal-overlay" onclick="closeModal('modal_proj5')">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <button class="close-btn" onclick="closeModal('modal_proj5')">&times;</button>
-                <div class="modal-header">
-                    <img src="assets/image%20(4).webp" alt="Cover" class="modal-cover-img">
-                    <h3>Vibe Coding - Google Developer Groups</h3>
-                </div>
-                <div class="exp-header-info">
-                    <p><i class="fas fa-trophy"></i> Juara Vibe Coding - Google Developer Groups</p>
-                </div>
-                
-                <div class="exp-block">
-                    <h4>Overview</h4>
-                    <p>Joined a vibecoding competition hosted by Google, building a web project using AI Studio as the main development tool. Although didn't place in the top rankings, the experience gave hands-on exposure to AI-assisted development and modern no-code/low-code workflows. Received an official certificate of participation from Google.</p>
-                </div>
-                <div class="exp-block">
-                    <h4>Tools</h4>
-                    <ul class="tag-list tools-tag">
-                        <li>Google AIStudio</li>
-                    </ul>
-                </div>
-                <div class="exp-block">
-                    <h4>Links & Certificate</h4>
-                    <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
-                        <a href="https://vt.tiktok.com/ZSpY9996S/" target="_blank" class="btn btn-secondary" style="padding: 0.5rem 1rem;"><i class="fab fa-tiktok"></i> Project Video</a>
-                        <a href="assets/Certificate.pdf" target="_blank" class="btn btn-primary" style="padding: 0.5rem 1rem;"><i class="fas fa-file-pdf"></i> View Certificate</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Contact Section -->
-        <section class="experience-section" id="contact">
-            <div class="section-container" style="text-align: center; max-width: 600px; margin: 0 auto; padding: 4rem 0;">
-                <h2 style="text-align: center; margin-bottom: 1.5rem;">Kontak Saya</h2>
-                <p style="color: var(--text-muted); margin-bottom: 2.5rem;">Tertarik untuk berkolaborasi atau memiliki pertanyaan? Jangan ragu untuk menghubungi saya melalui:</p>
-                
-                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-                    <a href="mailto:arbianathillah@gmail.com" class="contact-card">
-                        <i class="fas fa-envelope"></i>
-                        <span>arbianathillah@gmail.com</span>
-                    </a>
-                    
-                    <a href="https://www.linkedin.com/in/arbianrra/" target="_blank" class="contact-card">
-                        <i class="fab fa-linkedin"></i>
-                        <span>Arbian Rijal Athillah</span>
-                    </a>
                 </div>
             </div>
         </section>
     </main>
 
-    <script>
-        function openModal(id) {
-            document.getElementById(id).style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-name">Arbian Rijal Athillah</p>
+            <a href="#top" class="btn btn-small">Back to Top &uarr;</a>
+        </div>
+    </footer>
 
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
-    </script>
+    <!-- EXPERIENCE MODAL 1 -->
+    <div id="modal-exp-1" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-exp-1-title" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <img src="assets/exp1.webp" alt="Digital Marketing Specialist at Kopi Ladju cover" class="modal-cover" loading="lazy">
+                    <h3 id="modal-exp-1-title" class="modal-title">Digital Marketing Specialist</h3>
+                </div>
+
+                <div class="modal-meta-box bg-mint">
+                    <p><strong>Company:</strong> Kopi Ladju</p>
+                    <p><strong>Location:</strong> Bandung, Indonesia</p>
+                    <p><strong>Period:</strong> August 1, 2025 &rarr; October 31, 2025</p>
+                    <p><strong>Type:</strong> Contract, Hybrid</p>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Overview</h4>
+                    <p>Built and managed the cafe social media presence from the ground up. Handled content creation, video editing, and copywriting for Instagram &amp; Tiktok. Ran TikTok Ads to boost reach and organized a brand activation running event to drive offline engagement. Monitored analytics regularly to evaluate content performance and adjust strategy.</p>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Skills</h4>
+                    <ul class="sticker-list">
+                        <li class="sticker bg-yellow rot-n1">Business Strategy</li>
+                        <li class="sticker bg-pink rot-1">Content Marketing</li>
+                        <li class="sticker bg-mint rot-n2">Content Strategy</li>
+                        <li class="sticker bg-sky rot-2">Copywriting</li>
+                        <li class="sticker bg-white rot-n1">Social Media</li>
+                        <li class="sticker bg-yellow rot-1">Video Editing</li>
+                        <li class="sticker bg-pink rot-n2">Marketing Strategy</li>
+                        <li class="sticker bg-mint rot-2">Digital Marketing</li>
+                        <li class="sticker bg-sky rot-n1">Social Media Marketing</li>
+                    </ul>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Tools I Use to This Position</h4>
+                    <ul class="sticker-list">
+                        <li class="sticker bg-pink rot-1">Canva</li>
+                        <li class="sticker bg-mint rot-n2">Capcut</li>
+                        <li class="sticker bg-yellow rot-2">ChatGPT</li>
+                        <li class="sticker bg-sky rot-n1">Spreadsheet</li>
+                        <li class="sticker bg-white rot-1">Google Drive</li>
+                        <li class="sticker bg-yellow rot-n2">Email</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXPERIENCE MODAL 2 -->
+    <div id="modal-exp-2" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-exp-2-title" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <img src="assets/exp2.webp" alt="Marketing Lead cover" class="modal-cover" loading="lazy">
+                    <h3 id="modal-exp-2-title" class="modal-title">Marketing Lead</h3>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Overview</h4>
+                    <p>Took on the Marketing Lead role at a early stage digital agency. Managed the agency's Instagram and TikTok accounts, overseeing content strategy and scheduling. Led an affiliate team to expand reach and drive traffic. Organized and promoted a paid online class, running Meta Ads to drive registrations.</p>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Skills</h4>
+                    <ul class="sticker-list">
+                        <li class="sticker bg-mint rot-n2">Community Management</li>
+                        <li class="sticker bg-pink rot-1">Brand Development</li>
+                        <li class="sticker bg-yellow rot-n1">Content Strategy</li>
+                        <li class="sticker bg-sky rot-2">Social Media Marketing</li>
+                        <li class="sticker bg-white rot-n2">Digital Marketing</li>
+                        <li class="sticker bg-mint rot-1">Affiliate Marketing</li>
+                        <li class="sticker bg-pink rot-n1">Meta ads</li>
+                        <li class="sticker bg-yellow rot-2">Event Marketing</li>
+                    </ul>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Tools I Use in This Position</h4>
+                    <ul class="sticker-list">
+                        <li class="sticker bg-mint rot-1">Capcut</li>
+                        <li class="sticker bg-white rot-n2">Notion</li>
+                        <li class="sticker bg-yellow rot-2">Spreadsheet</li>
+                        <li class="sticker bg-sky rot-n1">Meta Ads</li>
+                        <li class="sticker bg-pink rot-1">Google Meet</li>
+                        <li class="sticker bg-mint rot-n2">Zoom</li>
+                        <li class="sticker bg-yellow rot-1">Google Search</li>
+                        <li class="sticker bg-white rot-n1">Email</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT MODAL 1 -->
+    <div id="modal-proj-1" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-proj-1-title" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <img src="assets/project1.webp" alt="Social Media Management, Kopi Ladju cover" class="modal-cover" loading="lazy">
+                    <h3 id="modal-proj-1-title" class="modal-title">Social Media Management, Kopi Ladju</h3>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Overview</h4>
+                    <p>Kopi Ladju is a cafe based in Bandung, West Java. As a Digital Marketing Specialist, I was responsible for building and managing their entire social media presence from scratch, covering content creation, video editing, copywriting, paid ads, brand activation events and monitored analytics.</p>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Tools</h4>
+                    <ul class="sticker-list">
+                        <li class="sticker bg-pink rot-n1">Canva</li>
+                        <li class="sticker bg-mint rot-2">Capcut</li>
+                        <li class="sticker bg-yellow rot-n2">ChatGPT</li>
+                        <li class="sticker bg-sky rot-1">Spreadsheet</li>
+                        <li class="sticker bg-white rot-n1">Google Drive</li>
+                    </ul>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Link of Brand Social Media</h4>
+                    <div class="modal-links">
+                        <a href="https://www.instagram.com/kopiladju?igsh=MTk2aG9kbnBsMnF6eA==" target="_blank" rel="noopener noreferrer" class="btn btn-small">Instagram</a>
+                        <a href="https://www.tiktok.com/@kopiladju?_r=1&_t=ZS-97bzl2gkQxb" target="_blank" rel="noopener noreferrer" class="btn btn-small">TikTok</a>
+                    </div>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Instagram Engagement</h4>
+                    <div class="screenshot-grid">
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/ig1.jpg" data-lightbox-alt="Kopi Ladju Instagram Engagement screenshot 1">
+                            <img src="assets/ig1.jpg" alt="Kopi Ladju Instagram Engagement screenshot 1" loading="lazy">
+                        </button>
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/ig2.jpg" data-lightbox-alt="Kopi Ladju Instagram Engagement screenshot 2">
+                            <img src="assets/ig2.jpg" alt="Kopi Ladju Instagram Engagement screenshot 2" loading="lazy">
+                        </button>
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/ig3.jpg" data-lightbox-alt="Kopi Ladju Instagram Engagement screenshot 3">
+                            <img src="assets/ig3.jpg" alt="Kopi Ladju Instagram Engagement screenshot 3" loading="lazy">
+                        </button>
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/ig4.jpg" data-lightbox-alt="Kopi Ladju Instagram Engagement screenshot 4">
+                            <img src="assets/ig4.jpg" alt="Kopi Ladju Instagram Engagement screenshot 4" loading="lazy">
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Tiktok Engagement</h4>
+                    <div class="screenshot-grid">
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/tt1.jpg" data-lightbox-alt="Kopi Ladju TikTok Engagement screenshot 1">
+                            <img src="assets/tt1.jpg" alt="Kopi Ladju TikTok Engagement screenshot 1" loading="lazy">
+                        </button>
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/tt2.jpg" data-lightbox-alt="Kopi Ladju TikTok Engagement screenshot 2">
+                            <img src="assets/tt2.jpg" alt="Kopi Ladju TikTok Engagement screenshot 2" loading="lazy">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT MODAL 2 -->
+    <div id="modal-proj-2" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-proj-2-title" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <img src="assets/project2.webp" alt="Social Media Management, Berkemah cover" class="modal-cover" loading="lazy">
+                    <h3 id="modal-proj-2-title" class="modal-title">Social Media Management, Berkemah</h3>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Overview</h4>
+                    <p>BERKEMAH is an early-stage digital agency based in Bandung, Indonesia. As Marketing Lead, I managed the agency's Instagram and TikTok accounts, overseeing content strategy, scheduling, and community management to grow their online presence and support business objectives.</p>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Tools</h4>
+                    <ul class="sticker-list">
+                        <li class="sticker bg-pink rot-1">Canva</li>
+                        <li class="sticker bg-mint rot-n2">Capcut</li>
+                        <li class="sticker bg-yellow rot-2">ChatGPT</li>
+                        <li class="sticker bg-sky rot-n1">Spreadsheet</li>
+                        <li class="sticker bg-white rot-1">Google Drive</li>
+                        <li class="sticker bg-sky rot-n2">Meta ADS</li>
+                    </ul>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Instagram Feed</h4>
+                    <div class="screenshot-grid">
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/feed1.jpg" data-lightbox-alt="Berkemah Instagram Feed screenshot 1">
+                            <img src="assets/feed1.jpg" alt="Berkemah Instagram Feed screenshot 1" loading="lazy">
+                        </button>
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/feed2.jpg" data-lightbox-alt="Berkemah Instagram Feed screenshot 2">
+                            <img src="assets/feed2.jpg" alt="Berkemah Instagram Feed screenshot 2" loading="lazy">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT MODAL 3 -->
+    <div id="modal-proj-3" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-proj-3-title" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <img src="assets/project3.webp" alt="AI Content Creation cover" class="modal-cover" loading="lazy">
+                    <h3 id="modal-proj-3-title" class="modal-title">AI Content Creation</h3>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Overview</h4>
+                    <p>I've been experimenting with AI tools to create content, generating images through Gemini and producing videos using Flow and Grok. Started from a real need: promoting jersey products and making video openings for vibecoding content. Turns out AI makes the whole process way faster without sacrificing the creative side.</p>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Tools</h4>
+                    <ul class="sticker-list">
+                        <li class="sticker bg-sky rot-n1">Gemini</li>
+                        <li class="sticker bg-pink rot-2">Flow</li>
+                        <li class="sticker bg-yellow rot-n2">Grok</li>
+                        <li class="sticker bg-mint rot-1">ElevenLabs</li>
+                        <li class="sticker bg-white rot-n1">CapCut</li>
+                    </ul>
+                </div>
+
+                <div class="modal-block">
+                    <h4>What I Created</h4>
+                    <ul class="bullet-list">
+                        <li>AI-generated images &amp; video content for jersey product promotion</li>
+                        <li>AI-generated images &amp; video openings for vibecoding series</li>
+                        <li>AI-generated images for prompt selling</li>
+                    </ul>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Jersey Product Promotion</h4>
+                    <div class="screenshot-grid">
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/jersey1.jpg" data-lightbox-alt="Jersey Product Promotion AI image 1">
+                            <img src="assets/jersey1.jpg" alt="Jersey Product Promotion AI image 1" loading="lazy">
+                        </button>
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/jersey2.jpg" data-lightbox-alt="Jersey Product Promotion AI image 2">
+                            <img src="assets/jersey2.jpg" alt="Jersey Product Promotion AI image 2" loading="lazy">
+                        </button>
+                    </div>
+                    <div class="modal-links">
+                        <a href="https://drive.google.com/file/d/146Z2U39sp78XJSvt-53JtwslI_mpx23B/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-small">Video Generate &gt;</a>
+                    </div>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Opening Vibecoding Series</h4>
+                    <div class="screenshot-grid">
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/vibecoding-opening.jpg" data-lightbox-alt="Opening Vibecoding Series AI visual">
+                            <img src="assets/vibecoding-opening.jpg" alt="Opening Vibecoding Series AI visual" loading="lazy">
+                        </button>
+                    </div>
+                    <div class="modal-links">
+                        <a href="https://drive.google.com/file/d/11EwbXpegGwwZNWG9O3bWfdXGphHTzZ-3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-small">Video Generate &gt;</a>
+                    </div>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Prompt Selling</h4>
+                    <div class="screenshot-grid">
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/prompt1.jpg" data-lightbox-alt="Prompt Selling AI generated image 1">
+                            <img src="assets/prompt1.jpg" alt="Prompt Selling AI generated image 1" loading="lazy">
+                        </button>
+                        <button type="button" class="screenshot-btn" data-lightbox-src="assets/prompt2.jpg" data-lightbox-alt="Prompt Selling AI generated image 2">
+                            <img src="assets/prompt2.jpg" alt="Prompt Selling AI generated image 2" loading="lazy">
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT MODAL 4 -->
+    <div id="modal-proj-4" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-proj-4-title" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <img src="assets/project4.webp" alt="Content Creator Collaboration cover" class="modal-cover" loading="lazy">
+                    <h3 id="modal-proj-4-title" class="modal-title">Content Creator Collaboration</h3>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Overview</h4>
+                    <p>I've had the chance to collaborate with different brands and events as a content creator, making promotional content through social media. From helping a local cafe get more visibility to promoting a live concert event where I hit the target and got complimentary tickets in return. Also actively creating my own TikTok content as a way to keep experimenting and stay sharp.</p>
+                </div>
+
+                <div class="modal-block">
+                    <div class="collab-item bg-yellow">
+                        <h5>Kopi Layung</h5>
+                        <p>Created and published promotional content for a local cafe in Bandung to drive awareness and foot traffic.</p>
+                        <div class="modal-links">
+                            <a href="https://www.tiktok.com/@_aratt/video/7269281392943549702?_r=1&_t=ZS-97cQXOFactO" target="_blank" rel="noopener noreferrer" class="btn btn-small">Watch on TikTok</a>
+                        </div>
+                    </div>
+
+                    <div class="collab-item bg-mint">
+                        <h5>Tau Tau Festival</h5>
+                        <p>Produced social media content to boost event awareness, successfully hitting reach targets in exchange for complimentary tickets.</p>
+                        <div class="modal-links">
+                            <a href="https://www.tiktok.com/@_aratt/photo/7203627829760675098?_r=1&_t=ZS-97cQYDSCgfo" target="_blank" rel="noopener noreferrer" class="btn btn-small">Watch on TikTok</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECT MODAL 5 -->
+    <div id="modal-proj-5" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-proj-5-title" hidden>
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-header">
+                    <img src="assets/project5.webp" alt="Vibe Coding, Google Developer Groups cover" class="modal-cover" loading="lazy">
+                    <h3 id="modal-proj-5-title" class="modal-title">Vibe Coding, Google Developer Groups</h3>
+                </div>
+
+                <div class="modal-meta-box bg-yellow">
+                    <p><strong>Juara Vibe Coding, Google Developer Groups</strong></p>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Overview</h4>
+                    <p>Joined a vibecoding competition hosted by Google, building a web project using AI Studio as the main development tool. Although didn't place in the top rankings, the experience gave hands-on exposure to AI-assisted development and modern no-code/low-code workflows. Received an official certificate of participation from Google.</p>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Tools</h4>
+                    <ul class="sticker-list">
+                        <li class="sticker bg-sky rot-n1">Google AIStudio</li>
+                    </ul>
+                </div>
+
+                <div class="modal-block">
+                    <h4>Links</h4>
+                    <div class="modal-links">
+                        <a href="https://vt.tiktok.com/ZSpY9996S/" target="_blank" rel="noopener noreferrer" class="btn btn-small">Project Video</a>
+                        <a href="assets/Certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-small">View Certificate</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR ENLARGED SCREENSHOTS -->
+    <div id="lightbox-modal" class="modal-overlay lightbox-overlay" role="dialog" aria-modal="true" aria-label="Enlarged screenshot preview" hidden>
+        <div class="lightbox-dialog">
+            <button type="button" class="modal-close lightbox-close" aria-label="Close enlarged image">&times;</button>
+            <img id="lightbox-img" src="" alt="" class="lightbox-img" loading="lazy">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
