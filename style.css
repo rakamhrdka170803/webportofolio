@@ -478,68 +478,22 @@ p, li {
 }
 
 .hello-photo-col  { order: 2; display: flex; justify-content: center; }
-.about-copy       { order: 3; display: flex; flex-direction: column; max-width: 58ch; }
+.about-copy       { order: 3; display: flex; flex-direction: column; gap: 1.25em; max-width: 58ch; }
 .education-block  { order: 4; padding-top: var(--sp-3); border-top: 2px solid var(--ink); max-width: 58ch; display: flex; flex-direction: column; gap: 4px; }
 .hello-skills-col { order: 5; }
 
-.about-lead {
-    font-size: var(--fs-lead);
-    font-weight: 500;
-    line-height: 1.5;
-    color: var(--ink);
-    margin-bottom: 1.25em;
-    overflow-wrap: break-word;
-}
-
-.hl {
-    background: linear-gradient(-0.8deg, transparent 55%, var(--accent) 55%, var(--accent) 92%, transparent 92%);
-    color: var(--ink);
-    padding: 0 1px;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-}
-
-.about-body {
+.about-copy p {
+    font-family: var(--font-body);
     font-size: var(--fs-body);
     font-weight: 400;
-    line-height: 1.7;
-    color: var(--ink);
-    margin-bottom: 1.25em;
-}
-
-.about-pull-quote {
-    position: relative;
-    border-left: 4px solid var(--accent);
-    padding-left: 24px;
-    margin-top: 0.25em;
-}
-
-.pull-quote-glyph {
-    position: absolute;
-    top: -18px;
-    left: 14px;
-    font-family: var(--font-display);
-    font-size: 5rem;
-    line-height: 1;
-    color: var(--accent);
-    z-index: 0;
-    pointer-events: none;
-    user-select: none;
-}
-
-.about-pull-quote p {
-    position: relative;
-    z-index: 1;
-    font-size: var(--fs-h3);
-    font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.72;
     color: var(--ink);
 }
 
 .selection-stage {
     position: relative;
-    width: min(100%, 300px);
-    padding: var(--sp-2);
+    width: min(100%, 276px);
+    padding: 8px;
     perspective: 700px;
 }
 
@@ -580,7 +534,7 @@ p, li {
 
 .body-cutout-frame {
     width: 100%;
-    aspect-ratio: 3 / 5;
+    aspect-ratio: 1 / 1.95;
     position: relative;
     display: flex;
     align-items: flex-end;
@@ -1059,6 +1013,16 @@ p, li {
     object-fit: cover;
 }
 
+/* Experience thumbnails are 16:9 wide banners: keep full uncropped aspect ratio */
+.polaroid-grid-exp .polaroid-frame {
+    aspect-ratio: 16 / 9;
+    background-color: var(--ink);
+}
+
+.polaroid-grid-exp .polaroid-frame img {
+    object-fit: contain;
+}
+
 .polaroid-meta {
     display: flex;
     flex-direction: column;
@@ -1518,7 +1482,8 @@ p, li {
     width: 100%;
     height: 100%;
     max-height: 440px;
-    object-fit: cover;
+    object-fit: contain;
+    background-color: var(--ink);
 }
 
 .detail-stats {
@@ -1812,7 +1777,7 @@ p, li {
     }
 
     .polaroid-grid-exp {
-        grid-template-columns: repeat(2, minmax(0, 380px));
+        grid-template-columns: repeat(2, minmax(0, 440px));
     }
 }
 
