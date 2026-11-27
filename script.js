@@ -32,138 +32,176 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ----------------------------------------------------------------------
-       2. GSAP & SCROLLTRIGGER ANIMATIONS (DISABLED IF REDUCED MOTION)
+       2. TORN PAPER SHEET PAGE TRANSITION (MAIN <-> DETAIL PAGES)
+       ---------------------------------------------------------------------- */
+    const transitionEl = document.getElementById('page-transition');
+    const transitionLinks = document.querySelectorAll('[data-transition-link]');
+
+    if (transitionEl && transitionLinks.length) {
+        transitionLinks.forEach((link) => {
+            link.addEventListener('click', (event) => {
+                if (
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey ||
+                    event.button !== 0
+                ) {
+                    return;
+                }
+                const href = link.getAttribute('href');
+                if (!href) return;
+                event.preventDefault();
+
+                if (prefersReducedMotion || !hasGSAP) {
+                    document.body.style.transition = 'opacity 0.18s ease';
+                    document.body.style.opacity = '0';
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 180);
+                    return;
+                }
+
+                gsap.fromTo(
+                    transitionEl,
+                    { yPercent: 110 },
+                    {
+                        yPercent: -10,
+                        duration: 0.45,
+                        ease: 'power3.inOut',
+                        onComplete: () => {
+                            window.location.href = href;
+                        }
+                    }
+                );
+            });
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       3. GSAP & SCROLLTRIGGER ANIMATIONS
        ---------------------------------------------------------------------- */
     if (!prefersReducedMotion && hasGSAP) {
         gsap.registerPlugin(ScrollTrigger);
 
-        // Hero: PORTFOLIO letters slide up with bounce, face pops, arrow draws, signature types
+        // Hero: PORTFOLIO letters slide up with bounce, face pops, hair sways in wind, arrow draws, signature loops
         const letters = gsap.utils.toArray('.portfolio-letter');
         const faceSlot = document.querySelector('.portfolio-face-slot');
         const arrowPaths = gsap.utils.toArray('.hero-arrow-svg .draw-path');
         const signature = document.querySelector('.hero-signature');
 
-        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        if (letters.length) {
+            const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-        heroTl.from(letters, {
-            yPercent: 115,
-            opacity: 0,
-            duration: 0.65,
-            stagger: 0.055,
-            ease: 'back.out(1.7)'
-        });
-
-        if (faceSlot) {
-            heroTl.from(faceSlot, {
-                scale: 0.25,
-                rotation: -18,
+            heroTl.from(letters, {
+                yPercent: 115,
                 opacity: 0,
                 duration: 0.65,
-                ease: 'back.out(1.9)'
-            }, '-=0.25');
+                stagger: 0.055,
+                ease: 'back.out(1.7)'
+            });
 
-            // Wind-blown hair animation (only hair layer sways and flutters in breeze)
-            const hairLayer = document.querySelector('.hero-face-hair');
-            if (hairLayer) {
-                const windTl = gsap.timeline({
-                    repeat: -1,
-                    delay: 1.0,
-                    defaults: { ease: 'sine.inOut' }
-                });
-                windTl
-                    .to(hairLayer, {
-                        rotation: 3.2,
-                        skewX: -5,
-                        x: 2.5,
-                        y: -1.5,
-                        scaleY: 1.025,
-                        duration: 0.85
-                    })
-                    .to(hairLayer, {
-                        rotation: 1.2,
-                        skewX: -1.8,
-                        x: 0.8,
-                        y: -0.5,
-                        scaleY: 1.01,
-                        duration: 0.55
-                    })
-                    .to(hairLayer, {
-                        rotation: 4.0,
-                        skewX: -6.2,
-                        x: 3.2,
-                        y: -2.0,
-                        scaleY: 1.03,
-                        duration: 0.65
-                    })
-                    .to(hairLayer, {
-                        rotation: -1.6,
-                        skewX: 2.5,
-                        x: -1.2,
-                        y: 0.6,
-                        scaleY: 0.995,
-                        duration: 1.05
-                    })
-                    .to(hairLayer, {
-                        rotation: 0,
-                        skewX: 0,
-                        x: 0,
-                        y: 0,
-                        scaleY: 1,
-                        duration: 0.9
+            if (faceSlot) {
+                heroTl.from(
+                    faceSlot,
+                    {
+                        scale: 0.25,
+                        rotation: -18,
+                        opacity: 0,
+                        duration: 0.65,
+                        ease: 'back.out(1.9)'
+                    },
+                    '-=0.25'
+                );
+
+                // Gentle wind sway on face illustration
+                const faceImg = document.querySelector('.hero-face-img');
+                if (faceImg) {
+                    const windTl = gsap.timeline({
+                        repeat: -1,
+                        delay: 1.0,
+                        defaults: { ease: 'sine.inOut' }
                     });
+                    windTl
+                        .to(faceImg, { rotation: 2.8, skewX: -3.8, x: 2, y: -1.5, scaleY: 1.02, duration: 0.9 })
+                        .to(faceImg, { rotation: 1.0, skewX: -1.4, x: 0.6, y: -0.5, scaleY: 1.005, duration: 0.6 })
+                        .to(faceImg, { rotation: 3.5, skewX: -4.6, x: 2.5, y: -2, scaleY: 1.025, duration: 0.7 })
+                        .to(faceImg, { rotation: -1.5, skewX: 2.2, x: -1.2, y: 0.5, scaleY: 0.995, duration: 1.0 })
+                        .to(faceImg, { rotation: 0, skewX: 0, x: 0, y: 0, scaleY: 1, duration: 0.9 });
+                }
+            }
+
+            arrowPaths.forEach((path) => {
+                const len = path.getTotalLength();
+                gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+                heroTl.to(
+                    path,
+                    {
+                        strokeDashoffset: 0,
+                        duration: 0.45,
+                        ease: 'power2.out'
+                    },
+                    '-=0.15'
+                );
+            });
+
+            if (signature) {
+                const fullText = signature.textContent || '';
+                signature.setAttribute('aria-label', fullText);
+                signature.textContent = '';
+
+                const sigChars = Array.from(fullText).map((char) => {
+                    const span = document.createElement('span');
+                    span.className = 'sig-char';
+                    span.setAttribute('aria-hidden', 'true');
+                    span.textContent = char === ' ' ? '\u00A0' : char;
+                    signature.appendChild(span);
+                    return span;
+                });
+
+                gsap.set(sigChars, { opacity: 0, y: 14 });
+
+                const sigLoop = gsap.timeline({
+                    repeat: -1,
+                    repeatDelay: 0.35,
+                    delay: 0.9
+                });
+
+                sigLoop
+                    .to(sigChars, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.28,
+                        stagger: 0.05,
+                        ease: 'back.out(1.6)'
+                    })
+                    .to(
+                        sigChars,
+                        {
+                            opacity: 0,
+                            y: -10,
+                            duration: 0.22,
+                            stagger: 0.025,
+                            ease: 'power2.in'
+                        },
+                        '+=1.6'
+                    );
             }
         }
 
-        arrowPaths.forEach((path) => {
-            const len = path.getTotalLength();
-            gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
-            heroTl.to(path, {
-                strokeDashoffset: 0,
-                duration: 0.45,
+        // Detail page entrance
+        const detailHero = document.querySelector('.detail-hero');
+        if (detailHero) {
+            gsap.from('.detail-hero .detail-meta-tags, .detail-hero .detail-title, .detail-hero .detail-hand-note, .detail-cover-wrap', {
+                y: 22,
+                opacity: 0,
+                duration: 0.55,
+                stagger: 0.08,
                 ease: 'power2.out'
-            }, '-=0.15');
-        });
-
-        if (signature) {
-            const fullText = signature.textContent || '';
-            signature.setAttribute('aria-label', fullText);
-            signature.textContent = '';
-
-            const sigChars = Array.from(fullText).map((char) => {
-                const span = document.createElement('span');
-                span.className = 'sig-char';
-                span.setAttribute('aria-hidden', 'true');
-                span.textContent = char === ' ' ? '\u00A0' : char;
-                signature.appendChild(span);
-                return span;
             });
-
-            gsap.set(sigChars, { opacity: 0, y: 14 });
-
-            const sigLoop = gsap.timeline({
-                repeat: -1,
-                repeatDelay: 0.35,
-                delay: 0.9
-            });
-
-            sigLoop
-                .to(sigChars, {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.28,
-                    stagger: 0.05,
-                    ease: 'back.out(1.6)'
-                })
-                .to(sigChars, {
-                    opacity: 0,
-                    y: -10,
-                    duration: 0.22,
-                    stagger: 0.025,
-                    ease: 'power2.in'
-                }, '+=1.6');
         }
 
-        // Hello: Photoshop selection box draws itself, then 8 white handles appear 1 by 1
+        // Hello: Photoshop selection box draws itself, then 8 yellow square handles appear
         const selectionStage = document.getElementById('selection-stage');
         if (selectionStage) {
             const boxTl = gsap.timeline({
@@ -175,10 +213,10 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             boxTl
-                .from('.sel-top',    { scaleX: 0, duration: 0.28 })
-                .from('.sel-right',  { scaleY: 0, duration: 0.28 }, '-=0.1')
+                .from('.sel-top', { scaleX: 0, duration: 0.28 })
+                .from('.sel-right', { scaleY: 0, duration: 0.28 }, '-=0.1')
                 .from('.sel-bottom', { scaleX: 0, duration: 0.28 }, '-=0.1')
-                .from('.sel-left',   { scaleY: 0, duration: 0.28 }, '-=0.1')
+                .from('.sel-left', { scaleY: 0, duration: 0.28 }, '-=0.1')
                 .from('.sel-handle', {
                     scale: 0,
                     opacity: 0,
@@ -192,39 +230,46 @@ document.addEventListener('DOMContentLoaded', () => {
         const tiles = gsap.utils.toArray('.tool-tile');
         if (tiles.length) {
             gsap.from(tiles, {
-                scale: 0.65,
+                scale: 0.72,
                 opacity: 0,
-                duration: 0.45,
-                stagger: 0.045,
+                duration: 0.42,
+                stagger: 0.04,
                 ease: 'back.out(1.6)',
                 scrollTrigger: {
-                    trigger: '.tool-tiles',
+                    trigger: '.hello-skills-col',
                     start: 'top 84%',
                     once: true
                 }
             });
         }
 
-        // Torn paper edges move slightly on scroll
-        gsap.utils.toArray('.torn-edge svg').forEach((svg, idx) => {
-            gsap.to(svg, {
-                xPercent: idx % 2 === 0 ? 3 : -3,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: svg,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 0.6
-                }
-            });
+        // Dual-layer torn edges parallax slightly at different speeds on scroll
+        gsap.utils.toArray('.torn-edge').forEach((edge, idx) => {
+            const fringe = edge.querySelector('.torn-layer-fringe');
+            const main = edge.querySelector('.torn-layer-main');
+            const dir = idx % 2 === 0 ? 1 : -1;
+            if (fringe) {
+                gsap.to(fringe, {
+                    xPercent: dir * 2.2,
+                    ease: 'none',
+                    scrollTrigger: { trigger: edge, start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+                });
+            }
+            if (main) {
+                gsap.to(main, {
+                    xPercent: dir * 1.1,
+                    ease: 'none',
+                    scrollTrigger: { trigger: edge, start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+                });
+            }
         });
 
-        // Stat counters animate when visible
-        gsap.utils.toArray('.stat-number').forEach((el) => {
+        // Stat counters (works on both main page and detail pages)
+        gsap.utils.toArray('[data-count-type]').forEach((el) => {
             const type = el.getAttribute('data-count-type');
             ScrollTrigger.create({
                 trigger: el,
-                start: 'top 88%',
+                start: 'top 90%',
                 once: true,
                 onEnter: () => {
                     if (type === 'percent') {
@@ -232,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         const target = Number(el.getAttribute('data-target') || 312);
                         gsap.to(obj, {
                             val: target,
-                            duration: 1.3,
+                            duration: 1.25,
                             ease: 'power2.out',
                             onUpdate: () => { el.textContent = `${Math.round(obj.val)}%`; }
                         });
@@ -244,6 +289,24 @@ document.addEventListener('DOMContentLoaded', () => {
                             duration: 1.1,
                             ease: 'power2.out',
                             onUpdate: () => { el.textContent = String(Math.round(obj.val)); }
+                        });
+                    } else if (type === 'plus') {
+                        const obj = { val: 0 };
+                        const target = Number(el.getAttribute('data-target') || 57000);
+                        gsap.to(obj, {
+                            val: target,
+                            duration: 1.25,
+                            ease: 'power2.out',
+                            onUpdate: () => { el.textContent = `${Math.round(obj.val).toLocaleString('en-US')}+`; }
+                        });
+                    } else if (type === 'comma') {
+                        const obj = { val: 0 };
+                        const target = Number(el.getAttribute('data-target') || 19900);
+                        gsap.to(obj, {
+                            val: target,
+                            duration: 1.2,
+                            ease: 'power2.out',
+                            onUpdate: () => { el.textContent = Math.round(obj.val).toLocaleString('en-US'); }
                         });
                     } else if (type === 'range') {
                         const obj = { a: 0, b: 0 };
@@ -259,29 +322,48 @@ document.addEventListener('DOMContentLoaded', () => {
                     } else if (type === 'decimal') {
                         const obj = { val: 0 };
                         const target = Number(el.getAttribute('data-target') || 1.1);
+                        const suffix = el.getAttribute('data-suffix') || 'M+';
                         gsap.to(obj, {
                             val: target,
                             duration: 1.2,
                             ease: 'power2.out',
-                            onUpdate: () => { el.textContent = `${obj.val.toFixed(1)}M+`; }
+                            onUpdate: () => { el.textContent = `${obj.val.toFixed(1)}${suffix}`; }
                         });
                     }
                 }
             });
         });
 
-        // Polaroids drop in from above and settle with small bounce
-        const polaroids = gsap.utils.toArray('.polaroid-wrap');
-        if (polaroids.length) {
-            gsap.from(polaroids, {
-                y: -55,
+        // Polaroid drop-in per grid
+        gsap.utils.toArray('.polaroid-grid').forEach((grid) => {
+            const cards = grid.querySelectorAll('.polaroid-wrap');
+            if (!cards.length) return;
+            gsap.from(cards, {
+                y: -48,
                 opacity: 0,
-                duration: 0.7,
-                stagger: 0.1,
+                duration: 0.65,
+                stagger: 0.09,
                 ease: 'bounce.out',
                 scrollTrigger: {
-                    trigger: '.polaroid-grid',
-                    start: 'top 82%',
+                    trigger: grid,
+                    start: 'top 84%',
+                    once: true
+                }
+            });
+        });
+
+        // Tickets print-in slide animation
+        const tickets = gsap.utils.toArray('.ticket-wrap');
+        if (tickets.length) {
+            gsap.from(tickets, {
+                y: 34,
+                opacity: 0,
+                duration: 0.5,
+                stagger: 0.08,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.tickets-grid',
+                    start: 'top 84%',
                     once: true
                 }
             });
@@ -289,153 +371,137 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ----------------------------------------------------------------------
-       3. MOUSE TILT & CUTOUT PARALLAX (RESPECTS REDUCED MOTION)
+       4. CUTOUT PARALLAX & MAGNETIC CONTACT PILL BUTTONS
        ---------------------------------------------------------------------- */
     if (!prefersReducedMotion) {
         const bodyCutout = document.querySelector('.body-cutout-img');
         const closeupCutout = document.querySelector('.closeup-cutout-img');
 
-        window.addEventListener('mousemove', (event) => {
-            const nx = (event.clientX / window.innerWidth) - 0.5;
-            const ny = (event.clientY / window.innerHeight) - 0.5;
+        if (bodyCutout || closeupCutout) {
+            window.addEventListener(
+                'mousemove',
+                (event) => {
+                    const nx = event.clientX / window.innerWidth - 0.5;
+                    const ny = event.clientY / window.innerHeight - 0.5;
 
-            if (bodyCutout) {
-                bodyCutout.style.transform = `rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg)`;
-            }
-
-            if (closeupCutout) {
-                closeupCutout.style.transform = `translate(${(nx * 22).toFixed(1)}px, ${(ny * 16).toFixed(1)}px)`;
-            }
-        }, { passive: true });
+                    if (bodyCutout) {
+                        bodyCutout.style.transform = `rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg)`;
+                    }
+                    if (closeupCutout) {
+                        closeupCutout.style.transform = `translate(${(nx * 20).toFixed(1)}px, ${(ny * 14).toFixed(1)}px)`;
+                    }
+                },
+                { passive: true }
+            );
+        }
 
         if ('DeviceOrientationEvent' in window && bodyCutout) {
-            window.addEventListener('deviceorientation', (event) => {
-                if (event.gamma == null || event.beta == null) return;
-                const gx = Math.max(-15, Math.min(15, event.gamma)) / 15;
-                const gy = Math.max(-15, Math.min(15, event.beta - 45)) / 15;
-                bodyCutout.style.transform = `rotateY(${(gx * 8).toFixed(2)}deg) rotateX(${(-gy * 6).toFixed(2)}deg)`;
-            }, { passive: true });
+            window.addEventListener(
+                'deviceorientation',
+                (event) => {
+                    if (event.gamma == null || event.beta == null) return;
+                    const gx = Math.max(-15, Math.min(15, event.gamma)) / 15;
+                    const gy = Math.max(-15, Math.min(15, event.beta - 45)) / 15;
+                    bodyCutout.style.transform = `rotateY(${(gx * 8).toFixed(2)}deg) rotateX(${(-gy * 6).toFixed(2)}deg)`;
+                },
+                { passive: true }
+            );
         }
+
+        // Magnetic follow within 12px on contact pill buttons
+        document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+            const baseRot = btn.classList.contains('pill-black') ? '1deg' : '-1deg';
+            btn.addEventListener('mousemove', (event) => {
+                const rect = btn.getBoundingClientRect();
+                const dx = ((event.clientX - rect.left) / rect.width - 0.5) * 20;
+                const dy = ((event.clientY - rect.top) / rect.height - 0.5) * 16;
+                const clampedX = Math.max(-12, Math.min(12, dx));
+                const clampedY = Math.max(-12, Math.min(12, dy));
+                btn.style.transform = `translate(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px) rotate(${baseRot})`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = `rotate(${baseRot})`;
+            });
+        });
     }
 
     /* ----------------------------------------------------------------------
-       4. KEYBOARD-ACCESSIBLE MODALS & SCREENSHOT LIGHTBOX
+       5. CIRCULAR BACK TO TOP STICKER BADGE (AFTER 600PX SCROLL)
        ---------------------------------------------------------------------- */
-    const modalTriggers = document.querySelectorAll('[data-modal-target]');
-    const modals = document.querySelectorAll('.modal-overlay');
+    const backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+        const updateBackToTop = () => {
+            backToTopBtn.classList.toggle('is-visible', window.scrollY > 600);
+        };
+        window.addEventListener('scroll', updateBackToTop, { passive: true });
+        updateBackToTop();
+
+        backToTopBtn.addEventListener('click', () => {
+            backToTopBtn.classList.add('is-zipping');
+            window.scrollTo({
+                top: 0,
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
+            });
+            setTimeout(() => backToTopBtn.classList.remove('is-zipping'), 450);
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       6. DETAIL PAGE LIGHTBOX (CLOSE BUTTON, ESCAPE, CLICK OUTSIDE)
+       ---------------------------------------------------------------------- */
     const lightboxModal = document.getElementById('lightbox-modal');
     const lightboxImg = document.getElementById('lightbox-img');
 
-    let activeModal = null;
-    let lastModalTrigger = null;
-    let lastLightboxTrigger = null;
+    if (lightboxModal && lightboxImg) {
+        let lastTrigger = null;
+        const closeBtn = lightboxModal.querySelector('.lightbox-close');
 
-    const getFocusable = (container) => {
-        return Array.from(
-            container.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-        ).filter((el) => el.offsetParent !== null);
-    };
+        const openLightbox = (src, alt, trigger) => {
+            lastTrigger = trigger;
+            lightboxImg.src = src;
+            lightboxImg.alt = alt;
+            lightboxModal.removeAttribute('hidden');
+            document.body.classList.add('modal-open');
+            if (closeBtn) closeBtn.focus();
+        };
 
-    const syncBodyScroll = () => {
-        const anyOpen = Array.from(modals).some((m) => !m.hasAttribute('hidden'));
-        document.body.classList.toggle('modal-open', anyOpen);
-    };
-
-    const openModal = (modal, trigger = null) => {
-        if (!modal) return;
-        modal.removeAttribute('hidden');
-        syncBodyScroll();
-
-        if (modal === lightboxModal) {
-            lastLightboxTrigger = trigger;
-        } else {
-            activeModal = modal;
-            lastModalTrigger = trigger;
-            const body = modal.querySelector('.modal-body');
-            if (body) body.scrollTop = 0;
-        }
-
-        const closeBtn = modal.querySelector('.modal-close');
-        if (closeBtn) closeBtn.focus();
-    };
-
-    const closeModal = (modal) => {
-        if (!modal || modal.hasAttribute('hidden')) return;
-        modal.setAttribute('hidden', '');
-        syncBodyScroll();
-
-        if (modal === lightboxModal) {
+        const closeLightbox = () => {
+            if (lightboxModal.hasAttribute('hidden')) return;
+            lightboxModal.setAttribute('hidden', '');
+            document.body.classList.remove('modal-open');
             lightboxImg.src = '';
             lightboxImg.alt = '';
-            if (lastLightboxTrigger) {
-                lastLightboxTrigger.focus();
-                lastLightboxTrigger = null;
+            if (lastTrigger) {
+                lastTrigger.focus();
+                lastTrigger = null;
             }
-        } else {
-            if (activeModal === modal) activeModal = null;
-            if (lastModalTrigger) {
-                lastModalTrigger.focus();
-                lastModalTrigger = null;
-            }
-        }
-    };
+        };
 
-    modalTriggers.forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-            const targetId = trigger.getAttribute('data-modal-target');
-            openModal(document.getElementById(targetId), trigger);
+        document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                openLightbox(
+                    btn.getAttribute('data-lightbox-src') || '',
+                    btn.getAttribute('data-lightbox-alt') || 'Enlarged gallery image',
+                    btn
+                );
+            });
         });
-    });
 
-    modals.forEach((modal) => {
-        const closeBtn = modal.querySelector('.modal-close');
         if (closeBtn) {
-            closeBtn.addEventListener('click', () => closeModal(modal));
+            closeBtn.addEventListener('click', closeLightbox);
         }
 
-        modal.addEventListener('click', (event) => {
-            if (event.target === modal) {
-                closeModal(modal);
+        lightboxModal.addEventListener('click', (event) => {
+            if (event.target === lightboxModal) {
+                closeLightbox();
             }
         });
-    });
 
-    document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            if (!lightboxModal || !lightboxImg) return;
-            lightboxImg.src = btn.getAttribute('data-lightbox-src') || '';
-            lightboxImg.alt = btn.getAttribute('data-lightbox-alt') || 'Enlarged screenshot';
-            openModal(lightboxModal, btn);
-        });
-    });
-
-    document.addEventListener('keydown', (event) => {
-        const topModal =
-            lightboxModal && !lightboxModal.hasAttribute('hidden')
-                ? lightboxModal
-                : activeModal;
-
-        if (!topModal) return;
-
-        if (event.key === 'Escape') {
-            event.preventDefault();
-            closeModal(topModal);
-            return;
-        }
-
-        if (event.key === 'Tab') {
-            const focusables = getFocusable(topModal);
-            if (!focusables.length) return;
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-
-            if (event.shiftKey && document.activeElement === first) {
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !lightboxModal.hasAttribute('hidden')) {
                 event.preventDefault();
-                last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first.focus();
+                closeLightbox();
             }
-        }
-    });
+        });
+    }
 });
