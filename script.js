@@ -75,16 +75,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (signature) {
             const fullText = signature.textContent || '';
+            signature.setAttribute('aria-label', fullText);
             signature.textContent = '';
-            const state = { chars: 0 };
-            heroTl.to(state, {
-                chars: fullText.length,
-                duration: 0.85,
-                ease: 'none',
-                onUpdate: () => {
-                    signature.textContent = fullText.slice(0, Math.round(state.chars));
-                }
-            }, '-=0.2');
+
+            const sigChars = Array.from(fullText).map((char) => {
+                const span = document.createElement('span');
+                span.className = 'sig-char';
+                span.setAttribute('aria-hidden', 'true');
+                span.textContent = char === ' ' ? '\u00A0' : char;
+                signature.appendChild(span);
+                return span;
+            });
+
+            gsap.set(sigChars, { opacity: 0, y: 14 });
+
+            const sigLoop = gsap.timeline({
+                repeat: -1,
+                repeatDelay: 0.35,
+                delay: 0.9
+            });
+
+            sigLoop
+                .to(sigChars, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.28,
+                    stagger: 0.05,
+                    ease: 'back.out(1.6)'
+                })
+                .to(sigChars, {
+                    opacity: 0,
+                    y: -10,
+                    duration: 0.22,
+                    stagger: 0.025,
+                    ease: 'power2.in'
+                }, '+=1.6');
         }
 
         // Hello: Photoshop selection box draws itself, then 8 white handles appear 1 by 1

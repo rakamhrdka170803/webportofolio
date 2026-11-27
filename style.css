@@ -138,19 +138,9 @@ ul {
 .navbar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     min-height: 54px;
     position: relative;
-}
-
-.nav-logo {
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-stretch: 125%;
-    font-variation-settings: 'wdth' 125, 'wght' 900;
-    font-size: 1.15rem;
-    letter-spacing: 0.02em;
-    text-decoration: none;
 }
 
 .nav-toggle {
@@ -214,7 +204,12 @@ ul {
    1. HERO
    ========================================================================== */
 .hero {
-    padding: 2.25rem 0 2.5rem;
+    min-height: calc(100vh - 55.5px);
+    min-height: calc(100dvh - 55.5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem 0 2rem;
 }
 
 .hero-inner {
@@ -300,10 +295,16 @@ ul {
     font-family: var(--font-hand);
     font-size: clamp(1.8rem, 4.2vw, 2.85rem);
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.1;
     color: var(--ink);
     transform: rotate(-3deg);
     white-space: nowrap;
+}
+
+.sig-char {
+    display: inline-block;
+    white-space: pre;
+    will-change: transform, opacity;
 }
 
 .doodle-divider {
