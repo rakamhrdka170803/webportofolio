@@ -61,6 +61,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 duration: 0.65,
                 ease: 'back.out(1.9)'
             }, '-=0.25');
+
+            // Subtle continuous zine idle animation on the face illustration
+            gsap.to('.hero-face-img', {
+                rotation: 5,
+                y: -4,
+                scale: 1.04,
+                duration: 1.6,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+                delay: 1.1
+            });
         }
 
         arrowPaths.forEach((path) => {
