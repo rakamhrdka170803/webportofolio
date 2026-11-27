@@ -226,43 +226,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
         }
 
-        // Skills: Tool tiles pop in with stagger
+        // Skills: Tool tiles pop in with stagger (clearProps keeps all tiles identical size)
         const tiles = gsap.utils.toArray('.tool-tile');
         if (tiles.length) {
             gsap.from(tiles, {
-                scale: 0.72,
+                scale: 0.8,
                 opacity: 0,
-                duration: 0.42,
-                stagger: 0.04,
-                ease: 'back.out(1.6)',
+                duration: 0.28,
+                stagger: 0.025,
+                ease: 'back.out(1.4)',
+                clearProps: 'transform,opacity',
                 scrollTrigger: {
                     trigger: '.hello-skills-col',
-                    start: 'top 84%',
+                    start: 'top 88%',
                     once: true
                 }
             });
         }
-
-        // Dual-layer torn edges parallax slightly at different speeds on scroll
-        gsap.utils.toArray('.torn-edge').forEach((edge, idx) => {
-            const fringe = edge.querySelector('.torn-layer-fringe');
-            const main = edge.querySelector('.torn-layer-main');
-            const dir = idx % 2 === 0 ? 1 : -1;
-            if (fringe) {
-                gsap.to(fringe, {
-                    xPercent: dir * 2.2,
-                    ease: 'none',
-                    scrollTrigger: { trigger: edge, start: 'top bottom', end: 'bottom top', scrub: 0.6 }
-                });
-            }
-            if (main) {
-                gsap.to(main, {
-                    xPercent: dir * 1.1,
-                    ease: 'none',
-                    scrollTrigger: { trigger: edge, start: 'top bottom', end: 'bottom top', scrub: 0.6 }
-                });
-            }
-        });
 
         // Stat counters (works on both main page and detail pages)
         gsap.utils.toArray('[data-count-type]').forEach((el) => {
@@ -378,18 +358,26 @@ document.addEventListener('DOMContentLoaded', () => {
         const closeupCutout = document.querySelector('.closeup-cutout-img');
 
         if (bodyCutout || closeupCutout) {
+            let rafId = null;
+            let lastEvent = null;
             window.addEventListener(
                 'mousemove',
                 (event) => {
-                    const nx = event.clientX / window.innerWidth - 0.5;
-                    const ny = event.clientY / window.innerHeight - 0.5;
+                    lastEvent = event;
+                    if (rafId !== null) return;
+                    rafId = requestAnimationFrame(() => {
+                        rafId = null;
+                        if (!lastEvent) return;
+                        const nx = lastEvent.clientX / window.innerWidth - 0.5;
+                        const ny = lastEvent.clientY / window.innerHeight - 0.5;
 
-                    if (bodyCutout) {
-                        bodyCutout.style.transform = `rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg)`;
-                    }
-                    if (closeupCutout) {
-                        closeupCutout.style.transform = `translate(${(nx * 20).toFixed(1)}px, ${(ny * 14).toFixed(1)}px)`;
-                    }
+                        if (bodyCutout) {
+                            bodyCutout.style.transform = `rotateY(${(nx * 10).toFixed(2)}deg) rotateX(${(-ny * 8).toFixed(2)}deg)`;
+                        }
+                        if (closeupCutout) {
+                            closeupCutout.style.transform = `translate3d(${(nx * 20).toFixed(1)}px, ${(ny * 14).toFixed(1)}px, 0)`;
+                        }
+                    });
                 },
                 { passive: true }
             );
