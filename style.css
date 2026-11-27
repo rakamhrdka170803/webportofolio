@@ -373,11 +373,18 @@ ul {
     margin-top: 0.15em;
 }
 
-.hero-subtitle {
-    font-size: clamp(1.1rem, 2.6vw, 1.45rem);
+.hero-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+}
+
+.hero-role-sticker {
+    font-size: clamp(0.92rem, 2vw, 1.08rem);
     font-weight: 800;
-    margin-bottom: 1.25rem;
-    max-width: 36ch;
+    padding: 0.45rem 0.95rem;
+    box-shadow: 4px 4px 0 var(--black);
 }
 
 .hero-meta {
