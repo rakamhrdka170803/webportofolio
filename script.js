@@ -155,61 +155,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            arrowPaths.forEach((path) => {
+            arrowPaths.forEach((path, idx) => {
                 const len = path.getTotalLength();
                 gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
                 heroTl.to(
                     path,
                     {
                         strokeDashoffset: 0,
-                        duration: 0.45,
+                        duration: 0.35,
                         ease: 'power2.out'
                     },
-                    '-=0.15'
+                    idx === 0 ? 0.35 : '-=0.12'
                 );
             });
 
             if (signature) {
-                const fullText = signature.textContent || '';
-                signature.setAttribute('aria-label', fullText);
-                signature.textContent = '';
-
-                const sigChars = Array.from(fullText).map((char) => {
-                    const span = document.createElement('span');
-                    span.className = 'sig-char';
-                    span.setAttribute('aria-hidden', 'true');
-                    span.textContent = char === ' ' ? '\u00A0' : char;
-                    signature.appendChild(span);
-                    return span;
-                });
-
-                gsap.set(sigChars, { opacity: 0, y: 14 });
-
-                const sigLoop = gsap.timeline({
-                    repeat: -1,
-                    repeatDelay: 0.35,
-                    delay: 0.9
-                });
-
-                sigLoop
-                    .to(sigChars, {
-                        opacity: 1,
-                        y: 0,
-                        duration: 0.28,
-                        stagger: 0.05,
-                        ease: 'back.out(1.6)'
-                    })
-                    .to(
-                        sigChars,
-                        {
-                            opacity: 0,
-                            y: -10,
-                            duration: 0.22,
-                            stagger: 0.025,
-                            ease: 'power2.in'
-                        },
-                        '+=1.6'
-                    );
+                heroTl.from(
+                    signature,
+                    {
+                        y: 10,
+                        opacity: 0,
+                        duration: 0.45,
+                        ease: 'power2.out',
+                        clearProps: 'transform,opacity'
+                    },
+                    0.42
+                );
             }
         }
 
